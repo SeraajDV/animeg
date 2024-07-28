@@ -1,0 +1,9 @@
+.Header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10vh;
+  width: 100vw;
+  background-color: var(--bg-primary);
+  color: var(--primary-color);
+}

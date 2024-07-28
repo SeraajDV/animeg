@@ -1,0 +1,18 @@
+
+.Input input{
+  height: 40px;
+  background-color: transparent;
+  border: 2px var(--bg-secondary) solid;
+  border-radius: 20px;
+  outline: none;
+  color: var(--bg-secondary);
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}
+
+.Input input:focus, input:hover{
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}

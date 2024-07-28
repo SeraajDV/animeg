@@ -1,0 +1,17 @@
+.AddButton{
+  padding: 10px;
+  background-color: transparent;
+  color: var(--bg-secondary);
+  border: 2px var(--bg-secondary) solid;
+  border-radius: 50%;
+  outline: none;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+
+.AddButton:hover{
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
