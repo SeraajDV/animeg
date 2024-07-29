@@ -1,10 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  animeList: [
-    {title: "My Hero Academia", season: 1, episode: 12},
-    {title: "Naruto", season: 3, episode: 5},
-  ],
+  animeList: [],
   newItem: {},
   alphaSort: false,
   selectedItem: {},
