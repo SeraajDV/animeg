@@ -1,5 +1,7 @@
 .AddButton{
+  height: auto;
   padding: 10px;
+  margin: 0 10px;
   background-color: transparent;
   color: var(--bg-secondary);
   border: 2px var(--bg-secondary) solid;

@@ -1,4 +1,9 @@
 .Anime{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 300px;
+  max-width: 90%;
   padding: 10px;
   background-color: var(--bg-secondary);
   color: var(--text-primary);
@@ -7,4 +12,24 @@
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;
   -o-border-radius: 20px;
+}
+
+.EditButton{
+  height: max-content;
+  padding: 10px;
+  margin: 0 10px;
+  background-color: transparent;
+  color: var(--bg-primary);
+  border: 2px var(--bg-primary) solid;
+  border-radius: 50%;
+  outline: none;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+
+.EditButton:hover{
+  border-color: var(--primary-color);
+  color: var(--primary-color);
 }

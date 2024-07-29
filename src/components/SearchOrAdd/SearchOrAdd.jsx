@@ -1,15 +1,17 @@
-import React from 'react'
+
 import Input from './Input/Input'
-import SearchButton from './SearchButton/SearchButton'
 import './SearchOrAdd.css'
 import AddButton from './AddButton/AddButton'
+import AlphaSortButton from './AlphaSortButton/AlphaSortButton'
 
 export default function SearchOrAdd() {
   return (
     <div className='SearchOrAdd'>
       <Input />
-      <SearchButton />
+      <div className='Buttons'>
       <AddButton />
+      <AlphaSortButton />
+      </div>
     </div>
   )
 }

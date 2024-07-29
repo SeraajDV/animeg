@@ -1,9 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  value: [
+  animeList: [
     {title: "My Hero Academia", season: 1, episode: 12},
+    {title: "Naruto", season: 3, episode: 5},
   ],
+  newItem: {},
+  alphaSort: false,
+  selectedItem: {},
+  title: "",
+  season: "",
+  episode: "",
 }
 
 export const animeSlice = createSlice({
@@ -11,12 +18,38 @@ export const animeSlice = createSlice({
   initialState,
   reducers: {
     addAnime: (state, action) => {
-      state.value.push(action.payload)
+      state.animeList.push(action.payload)
+    },
+    setSearchItem: (state, action) => {
+      state.newItem = action.payload
+    },
+    alphaSortList: (state) => {
+      state.alphaSort = !state.alphaSort
+      if(state.alphaSort) {
+        state.animeList = state.animeList.sort((a, b) => a.title.localeCompare(b.title))
+      } else {
+        state.animeList = state.animeList.sort((a, b) => b.title.localeCompare(a.title))
+      }
+    },
+    selectAnime: (state, action) => {
+      state.selectedItem = action.payload
+    },
+    updateAnime: (state, action) => {
+      state.animeList = state.animeList.filter(anime => anime.title !== action.payload.title).concat(action.payload)
+    },
+    setTitle: (state, action) => {
+      state.title = action.payload
+    },
+    setSeason: (state, action) => {
+      state.season = action.payload
+    },
+    setEpisode: (state, action) => {
+      state.episode = action.payload
     },
   },
 })
 
 // Action creators are generated for each case reducer function
-export const { addAnime } = animeSlice.actions
+export const { addAnime, setSearchItem, alphaSortList, selectAnime, updateAnime, setTitle, setSeason, setEpisode } = animeSlice.actions
 
 export default animeSlice.reducer
