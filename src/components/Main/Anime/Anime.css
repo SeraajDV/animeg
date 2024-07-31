@@ -14,7 +14,7 @@
   -o-border-radius: 20px;
 }
 
-.EditButton{
+.Btn{
   height: max-content;
   padding: 10px;
   margin: 0 10px;
@@ -30,6 +30,17 @@
 }
 
 .EditButton:hover{
-  border-color: var(--primary-color);
-  color: var(--primary-color);
+  border-color: orange;
+  color: orange;
+}
+
+.DeleteButton:hover{
+  border-color: red;
+  color: red;
+}
+
+.ButtonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }

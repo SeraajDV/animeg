@@ -1,6 +1,12 @@
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaTrashAlt } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
-import { setTitle, setSeason, setEpisode, updateAnime } from "../../../features/anime/animeSlice";
+import {
+  setTitle,
+  setSeason,
+  setEpisode,
+  updateAnime,
+  deleteAnime,
+} from "../../../features/anime/animeSlice";
 import "./Anime.css";
 export default function Anime({ title, season, episode }) {
   const dispatch = useDispatch();
@@ -8,12 +14,18 @@ export default function Anime({ title, season, episode }) {
   const animeSeason = useSelector((state) => state.anime.season);
   const animeEpisode = useSelector((state) => state.anime.episode);
 
-  const handleClick = (e) => {
+  const handleEdit= (e) => {
     e.preventDefault();
-    dispatch(updateAnime({title: animeTitle, season: animeSeason, episode: animeEpisode}));
-    dispatch(setTitle(''));
-    dispatch(setSeason(''));
-    dispatch(setEpisode(''));
+    dispatch(
+      updateAnime({
+        title: animeTitle,
+        season: animeSeason,
+        episode: animeEpisode,
+      })
+    );
+    dispatch(setTitle(""));
+    dispatch(setSeason(""));
+    dispatch(setEpisode(""));
   };
 
   const handleSelect = (e) => {
@@ -30,9 +42,14 @@ export default function Anime({ title, season, episode }) {
           S{season} E{episode}
         </h3>
       </div>
-      <button className="EditButton" onClick={handleClick}>
-        <FaEdit />
-      </button>
+      <div className="ButtonGroup">
+        <button className="Btn EditButton" onClick={handleEdit}>
+          <FaEdit />
+        </button>
+        <button className="Btn DeleteButton" onClick={() => dispatch(deleteAnime(title))}>
+          <FaTrashAlt />
+        </button>
+      </div>
     </div>
   );
 }
