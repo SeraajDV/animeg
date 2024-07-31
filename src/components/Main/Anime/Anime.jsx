@@ -1,11 +1,10 @@
-import { FaEdit, FaTrashAlt } from "react-icons/fa";
+import { FaEdit } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
 import {
   setTitle,
   setSeason,
   setEpisode,
   updateAnime,
-  deleteAnime,
 } from "../../../features/anime/animeSlice";
 import "./Anime.css";
 export default function Anime({ title, season, episode }) {
@@ -34,6 +33,7 @@ export default function Anime({ title, season, episode }) {
     dispatch(setSeason(season));
     dispatch(setEpisode(episode));
   };
+
   return (
     <div className="Anime">
       <div onClick={handleSelect}>
@@ -45,9 +45,6 @@ export default function Anime({ title, season, episode }) {
       <div className="ButtonGroup">
         <button className="Btn EditButton" onClick={handleEdit}>
           <FaEdit />
-        </button>
-        <button className="Btn DeleteButton" onClick={() => dispatch(deleteAnime(title))}>
-          <FaTrashAlt />
         </button>
       </div>
     </div>
