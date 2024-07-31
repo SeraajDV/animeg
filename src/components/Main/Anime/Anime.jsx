@@ -11,6 +11,9 @@ export default function Anime({ title, season, episode }) {
   const handleClick = (e) => {
     e.preventDefault();
     dispatch(updateAnime({title: animeTitle, season: animeSeason, episode: animeEpisode}));
+    dispatch(setTitle(''));
+    dispatch(setSeason(''));
+    dispatch(setEpisode(''));
   };
 
   const handleSelect = (e) => {

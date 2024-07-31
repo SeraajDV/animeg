@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   animeList: [],
@@ -8,45 +8,65 @@ const initialState = {
   title: "",
   season: "",
   episode: "",
-}
+};
 
 export const animeSlice = createSlice({
-  name: 'anime',
+  name: "anime",
   initialState,
   reducers: {
     addAnime: (state, action) => {
-      state.animeList.push(action.payload)
+      state.animeList.push(action.payload);
     },
     setSearchItem: (state, action) => {
-      state.newItem = action.payload
+      state.newItem = action.payload;
     },
     alphaSortList: (state) => {
-      state.alphaSort = !state.alphaSort
-      if(state.alphaSort) {
-        state.animeList = state.animeList.sort((a, b) => a.title.localeCompare(b.title))
+      state.alphaSort = !state.alphaSort;
+      if (state.alphaSort) {
+        state.animeList = state.animeList.sort((a, b) =>
+          a.title.localeCompare(b.title)
+        );
       } else {
-        state.animeList = state.animeList.sort((a, b) => b.title.localeCompare(a.title))
+        state.animeList = state.animeList.sort((a, b) =>
+          b.title.localeCompare(a.title)
+        );
       }
     },
     selectAnime: (state, action) => {
-      state.selectedItem = action.payload
+      state.selectedItem = action.payload;
+    },
+    deleteAnime: (state, action) => {
+      const filteredList = state.animeList.filter((anime) => anime.title !== action.payload);
+      state.animeList = filteredList;
     },
     updateAnime: (state, action) => {
-      state.animeList = state.animeList.filter(anime => anime.title !== action.payload.title).concat(action.payload)
+      state.animeList = state.animeList
+        .filter((anime) => anime.title !== action.payload.title)
+        .concat(action.payload);
     },
     setTitle: (state, action) => {
-      state.title = action.payload
+      state.title = action.payload;
     },
     setSeason: (state, action) => {
-      state.season = action.payload
+      state.season = action.payload;
     },
     setEpisode: (state, action) => {
-      state.episode = action.payload
+      state.episode = action.payload;
     },
   },
-})
+});
 
 // Action creators are generated for each case reducer function
-export const { addAnime, setSearchItem, alphaSortList, selectAnime, updateAnime, setTitle, setSeason, setEpisode } = animeSlice.actions
+export const {
+  addAnime,
+  setSearchItem,
+  alphaSortList,
+  selectAnime,
+  updateAnime,
+  setTitle,
+  setSeason,
+  setEpisode,
+  deleteAnime
+} = animeSlice.actions;
 
-export default animeSlice.reducer
+export default animeSlice.reducer;

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setSearchItem, setTitle, setSeason, setEpisode } from "../../../features/anime/animeSlice";
 import "./Input.css";
@@ -16,8 +15,8 @@ export default function Input() {
   return (
     <div className="Input">
       <input type="text" value={title} onChange={(e) => dispatch(setTitle(e.target.value))} onKeyUp={handleSearch} placeholder="Title" />
-      <input type="text" value={season} onChange={(e) => dispatch(setSeason(e.target.value))} onKeyUp={handleSearch} placeholder="Season" />
-      <input type="text" value={episode} onChange={(e) => dispatch(setEpisode(e.target.value))} onKeyUp={handleSearch} placeholder="Episode" />
+      <input type="number" value={season} onChange={(e) => dispatch(setSeason(e.target.value))} onKeyUp={handleSearch} placeholder="Season" />
+      <input type="number" value={episode} onChange={(e) => dispatch(setEpisode(e.target.value))} onKeyUp={handleSearch} placeholder="Episode" />
     </div>
   )
 }
