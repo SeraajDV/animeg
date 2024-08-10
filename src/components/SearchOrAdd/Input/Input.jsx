@@ -3,9 +3,9 @@ import { setSearchItem, setTitle, setSeason, setEpisode } from "../../../feature
 import "./Input.css";
 
 export default function Input() {
-  const title = useSelector((state) => state.anime.title);
-  const season = useSelector((state) => state.anime.season);
-  const episode = useSelector((state) => state.anime.episode);
+  const title = useSelector((state) => state.anime.anime.title);
+  const season = useSelector((state) => state.anime.anime.season);
+  const episode = useSelector((state) => state.anime.anime.episode);
   const dispatch = useDispatch()
 
   const handleSearch = () => {

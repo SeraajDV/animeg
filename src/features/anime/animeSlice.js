@@ -53,6 +53,9 @@ export const animeSlice = createSlice({
     setEpisode: (state, action) => {
       state.episode = action.payload;
     },
+    setAnimeList: (state, action) => {
+      state.animeList = action.payload;
+    }
   },
 });
 
@@ -66,7 +69,8 @@ export const {
   setTitle,
   setSeason,
   setEpisode,
-  deleteAnime
+  deleteAnime,
+  setAnimeList
 } = animeSlice.actions;
 
 export default animeSlice.reducer;

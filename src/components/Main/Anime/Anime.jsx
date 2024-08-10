@@ -8,11 +8,12 @@ import {
   deleteAnime,
 } from "../../../features/anime/animeSlice";
 import "./Anime.css";
+// eslint-disable-next-line react/prop-types
 export default function Anime({ title, season, episode }) {
   const dispatch = useDispatch();
-  const animeTitle = useSelector((state) => state.anime.title);
-  const animeSeason = useSelector((state) => state.anime.season);
-  const animeEpisode = useSelector((state) => state.anime.episode);
+  const animeTitle = useSelector((state) => state.anime.anime.title);
+  const animeSeason = useSelector((state) => state.anime.anime.season);
+  const animeEpisode = useSelector((state) => state.anime.anime.episode);
 
   const handleEdit= (e) => {
     e.preventDefault();

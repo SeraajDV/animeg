@@ -3,10 +3,12 @@ import { addAnime, setTitle, setSeason, setEpisode } from '../../../features/ani
 import { FaPlus } from "react-icons/fa";
 import "./AddButton.css"
 export default function AddButton() {
-  const anime = useSelector((state) => state.anime.newItem);
+  const title = useSelector((state) => state.anime.anime.title);
+  const season = useSelector((state) => state.anime.anime.season);
+  const episode = useSelector((state) => state.anime.anime.episode);
   const dispatch = useDispatch();
   const handleClick = () => {
-    dispatch(addAnime(anime));
+    dispatch(addAnime({ title, season, episode }));
     dispatch(setTitle(''));
     dispatch(setSeason(''));
     dispatch(setEpisode(''));
